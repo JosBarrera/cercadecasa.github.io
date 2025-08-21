@@ -1,0 +1,254 @@
+@keyframes glow {
+  0% { box-shadow: 0 0 20px 5px yellow; }
+  50% { box-shadow: 0 0 20px 5px blue; }
+  100% { box-shadow: 0 0 20px 5px yellow; }
+}
+
+@keyframes neonBlue {
+  0% {
+    text-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+  }
+  50% {
+    text-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+  }
+  100% {
+    text-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: #A9A9A9;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 3px solid #000;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.slogan {
+  font-size: 350%;
+  max-width: 80%;
+  text-align: center;
+}
+
+.header-buttons .header-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4b6cb7;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.header-buttons .header-btn:hover {
+  background-color: #0f4fff;
+}
+
+.logo-girht {
+  max-height: 200px;
+  width: auto;
+}
+
+.empresa {
+  padding: 20px;
+  text-align: center;
+}
+
+.empresa-logo {
+  width: 600px;
+  margin: 20px 0;
+}
+
+.media-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mapa iframe {
+  width: 500px;
+  height: 320px;
+  border-radius: 8px;
+  animation: glow 4s infinite;
+}
+
+.carousel {
+  position: relative;
+  width: 500px;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #000;
+  animation: glow 4s infinite;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.video video {
+  height: 670px;
+  width: auto;
+  border-radius: 8px;
+  animation: glow 4s infinite;
+}
+
+.descripcion {
+  margin: 60px auto;
+  max-width: 1000px;
+  text-align: justify;
+  line-height: 1.5;
+  font-size: 1.8rem;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+h2 {
+  margin-top: 80px;
+  margin-bottom: 30px;
+  font-size: 2.9rem;
+  color: white;
+  animation: neonBlue 1s infinite alternate;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 3s ease, transform 3s ease;
+}
+
+.beneficios {
+  list-style: none;
+  columns: 2;
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: left;
+  font-size: 1.4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 5s ease, transform 5s ease;
+}
+
+.btn-vacantes {
+  margin-top: 30px;
+  padding: 10px 20px;
+  background-color: #4b6cb7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-vacantes:hover {
+  background-color: #0f4fff;
+}
+
+.fade-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7);
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background-color: #f4f4f4;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  color: black;
+  position: relative;
+}
+
+.modal-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.contact-icons a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #000;
+  margin: 15px 0;
+  font-size: 1rem;
+}
+
+.contact-icons img {
+  width: 30px;
+  height: 30px;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}

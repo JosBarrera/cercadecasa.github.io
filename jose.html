@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toallas Josefina</title>
+  <link rel="stylesheet" href="jose.css" />
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+</head>
+
+<body>
+  <header data-aos="fade-down">
+    <div class="header-left">
+      <div class="slogan">“Unimos Talento, Comunidad y oportunidades”</div>
+      <div class="header-buttons">
+        <a href="index.html" class="header-btn">Inicio</a>
+        <button class="header-btn">Contacto</button>
+      </div>
+    </div>
+    <img src="imagenes/logo.png" alt="Logo GIRHT" class="logo-girht" />
+  </header>
+
+  <section class="empresa">
+    <img src="imaJose/Josefina.png" alt="Toallas La Josefina Logo" class="empresa-logo" data-aos="zoom-in"/>
+
+    <div class="media-container" data-aos="fade-up">
+      <div class="left-column">
+        <div class="mapa">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3751.4713622052095!2d-99.34763588011262!3d19.904532081305362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d22f8b8800e4d3%3A0xcfc897008ca073e7!2sToallas%20la%20Josefina!5e0!3m2!1ses-419!2smx!4v1751486101448!5m2!1ses-419!2smx" 
+          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="carousel">
+          <div class="slide active"><img src="imagenes/fotoNo.jpg" alt="Imagen 1"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 2"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 3"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 4"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 5"></div>
+        </div>
+      </div>
+
+      <div class="video" data-aos="fade-left">
+        <video controls>
+          <source src="imagenes/videoNO.mp4" type="video/mp4">
+          Tu navegador no soporta videos.
+        </video>
+      </div>
+    </div>
+
+    <div class="descripcion" data-aos="fade-up" data-aos-offset="200">
+      <p>
+        Toallas La Josefina es una histórica empresa textil en Tepeji del Río, Hidalgo, con más de un siglo de experiencia en la producción de toallas de alta calidad. Nos enorgullecemos de nuestro legado, innovación constante y expansión a mercados nacionales e internacionales. Si buscas unirte a un equipo comprometido con la excelencia y el crecimiento en una empresa con gran trayectoria.
+        ¡Únete a Toallas La Josefina!
+      </p>
+    </div>
+
+    <div class="beneficios-container" data-aos="fade-up" data-aos-offset="200">
+      <div class="beneficio-columna">
+        <h2>Beneficios</h2>
+        <ul>
+          <li>Salario competitivo</li>
+          <li>Vales de despensa</li>
+          <li>Bono de asistencia</li>
+          <li>Prestaciones de acuerdo a la ley</li>
+          <li>Apoyos escolares</li>
+          <li>Utilidades</li>
+          <li>Fondo de ahorro 12%</li>
+          <li>Vales de Despensa 11%</li>
+        </ul>
+      </div>
+      <div class="beneficio-columna">
+        <h2>Beneficios Especiales</h2>
+        <ul>
+          <li>20% en ventas de Grupo Pando</li>
+          <li>Descuentos en la compra de toalla cada mes<br>de acuerdo a los modelos</li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="btn-vacantes" data-aos="zoom-in" data-aos-offset="200">Ver vacantes</button>
+  </section>
+
+  <!-- Modal de Contacto -->
+  <div id="modalContacto" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>ISELA MARTÍNEZ SEBASTIÁN</h3>
+      <p>Recursos Humanos</p>
+      <div class="contact-icons">
+        <a href="https://wa.me/7731319430" target="_blank">
+          <img src="imagenes/whats.webp" alt="WhatsApp" />
+          7731319430
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=desarrollo.organizacional@lajosefina.com.mx&su=Vacante&body=Hola,%20quiero%20información%20sobre%20la%20vacante%20de:." target="_blank">
+          <img src="imagenes/gmail.webp" alt="Gmail" />
+          desarrollo.organizacional@lajosefina.com.mx
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrusel JS -->
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    function showNextSlide() {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+    setInterval(showNextSlide, 3000);
+  </script>
+
+  <!-- Modal JS -->
+  <script>
+    const modal = document.getElementById("modalContacto");
+    const btn = document.querySelector(".header-btn:nth-child(2)");
+    const span = document.querySelector(".close");
+
+    btn.onclick = function () {
+      modal.style.display = "block";
+    };
+    span.onclick = function () {
+      modal.style.display = "none";
+    };
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 120,
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* vacantes.css */
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: white; /* Fondo blanco */
+  color: black; /* Texto negro */
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 3px solid #fff;
+  background-color: black; /* Fondo negro */
+  color: white; /* Texto blanco */
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.slogan {
+  font-size: 350%;
+  max-width: 80%;
+  text-align: center;
+}
+
+.header-buttons .header-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4b6cb7;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.header-buttons .header-btn:hover {
+  background-color: #0f4fff;
+}
+
+.logo-girht {
+  max-height: 200px;
+  width: auto;
+  background-color: white;
+  border-radius: 8px;
+  padding: 5px;
+  border: 1px solid #ccc;
+}
+
+/* TITULO */
+.titulo {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.titulo .frase {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+/* VACANTES */
+.vacantes {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 0 20px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-left: 150px; /* Mueve todo más a la derecha */
+}
+
+
+.empresa {
+  display: grid;
+  grid-template-columns: 150px 1fr; /* Logo y vacantes */
+  gap: 30px;
+  align-items: center;
+}
+
+.empresa img {
+  max-height: 100px;
+  width: auto;
+  display: block;
+}
+
+.puestos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-left: 40px; /* Mueve SOLO las vacantes */
+}
+
+.puesto {
+  background: #c4c4c4;
+  padding: 15px;
+  text-align: center;
+  color: black;
+  border-radius: 8px;
+  min-width: 150px;
+}
+
+.puesto button {
+  display: block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.puesto button:hover {
+  background: #333;
+}
+/* Tu CSS original de vacantes aquí arriba */
+
+/* Modal igual que en la página de Yasiro */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7);
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background-color: #f4f4f4;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  color: black;
+  position: relative;
+}
+
+.modal-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.contact-icons a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #000;
+  margin: 15px 0;
+  font-size: 1rem;
+}
+
+.contact-icons img {
+  width: 30px;
+  height: 30px;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}

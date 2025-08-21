@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoZone</title>
+  <link rel="stylesheet" href="autozone.css" />
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+</head>
+
+<body>
+  <header data-aos="fade-down">
+    <div class="header-left">
+      <div class="slogan">“Unimos Talento, Comunidad y oportunidades”</div>
+      <div class="header-buttons">
+        <a href="index.html" class="header-btn">Inicio</a>
+        <button class="header-btn">Contacto</button>
+      </div>
+    </div>
+    <img src="imagenes/logo.png" alt="Logo GIRHT" class="logo-girht" />
+  </header>
+
+  <section class="empresa">
+    <img src="imagenesInicio/AutoZone-Logo1.png" alt="Autozone Logo" class="empresa-logo" data-aos="zoom-in"/>
+
+    <div class="media-container" data-aos="fade-up">
+      <div class="left-column">
+        <div class="mapa">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3752.7043463536515!2d-99.2902048!3d19.852458900000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d225cd58408c89%3A0x5f1e26a8b9e3ef3a!2sCentro%20de%20Distribuci%C3%B3n%20AutoZone%20Tepeji%20Del%20R%C3%ADo!5e0!3m2!1ses-419!2smx!4v1755124125556!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="carousel">
+          <div class="slide active"><img src="imagenes/fotoNo.jpg" alt="Imagen 1"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 2"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 3"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 4"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 5"></div>
+        </div>
+      </div>
+
+      <div class="video" data-aos="fade-left">
+        <video controls>
+          <source src="imagenes/videoNO.mp4" type="video/mp4">
+          Tu navegador no soporta videos.
+        </video>
+      </div>
+    </div>
+
+    <div class="descripcion" data-aos="fade-up" data-aos-offset="200">
+      <p>
+        Somos la empresa líder en venta de refacciones y accesorios para automóviles en México. El Centro de Distribución de Tepeji del Río surte más de 500 tiendas de las 800 que se encuentran a lo largo del país. Nuestro compromiso es llegar a cada uno de los clientes brindando un servicio ¡WoW! trabajando como 1equipo, así como crear espacios de trabajo (dignos) confiables y seguros para todos los AutoZoners.
+      </p>
+    </div>
+
+    <div class="beneficios-container" data-aos="fade-up" data-aos-offset="200">
+      <div class="beneficio-columna">
+        <h2>Beneficios</h2>
+        <ul>
+          <li>Prestaciones de Ley</li>
+          <li>Vales de Despensa 11% </li>
+          <li>Caja de ahorro Fondo de ahorro 12%</li>
+          <li>Transporte gratuito</li>
+          <li>Comedor subsidiado </li>
+          <li>Comedor subsidiado </li>
+          <li>Uniformes</li>
+          <li>Seguro de Vida</li>
+        </ul>
+      </div>
+      <div class="beneficio-columna">
+        <h2>Beneficios Especiales</h2>
+        <ul>
+          <li>Descuentos en tiendas de AutoZone</li>
+          
+      </div>
+    </div>
+
+    <button class="btn-vacantes" data-aos="zoom-in" data-aos-offset="200">Ver vacantes</button>
+  </section>
+
+  <!-- Modal de Contacto -->
+  <div id="modalContacto" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Paola Hernández</h3>
+      <p>Recursos Humanos</p>
+      <div class="contact-icons">
+        <a href="https://wa.me/5532006936" target="_blank">
+          <img src="imagenes/whats.webp" alt="WhatsApp" />
+          5532006936
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrusel JS -->
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    function showNextSlide() {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+    setInterval(showNextSlide, 3000);
+  </script>
+
+  <!-- Modal JS -->
+  <script>
+    const modal = document.getElementById("modalContacto");
+    const btn = document.querySelector(".header-btn:nth-child(2)");
+    const span = document.querySelector(".close");
+
+    btn.onclick = function () {
+      modal.style.display = "block";
+    };
+    span.onclick = function () {
+      modal.style.display = "none";
+    };
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 120,
+    });
+  </script>
+</body>
+</html>

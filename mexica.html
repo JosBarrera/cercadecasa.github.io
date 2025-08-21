@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confecciones Mexica</title>
+  <link rel="stylesheet" href="mexica.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+</head>
+
+<body>
+  <header data-aos="fade-down">
+    <div class="header-left">
+      <div class="slogan">“Unimos Talento, Comunidad y oportunidades”</div>
+      <div class="header-buttons">
+        <a href="index.html" class="header-btn">Inicio</a>
+        <button class="header-btn">Contacto</button>
+      </div>
+    </div>
+    <img src="imagenes/logo.png" alt="Logo GIRHT" class="logo-girht" />
+  </header>
+
+  <section class="empresa">
+    <img src="imagenes/confecciones.png" alt="Confecciones Mexica Logo" class="empresa-logo" data-aos="zoom-in"/>
+
+    <div class="media-container" data-aos="fade-up">
+      <div class="left-column">
+        <div class="mapa">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d239997.18625654338!2d-99.70342630546872!3d19.96835110000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d22562f349b9bd%3A0x93afebd60e49cb2c!2sModelos%20Yasiro!5e0!3m2!1ses-419!2smx!4v1751079840657!5m2!1ses-419!2smx"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="carousel">
+          <div class="slide active"><img src="imaMexica/1.jpg" alt="Imagen 1"></div>
+          <div class="slide"><img src="imaMexica/2.jpg" alt="Imagen 2"></div>
+          <div class="slide"><img src="imaMexica/3.jpg" alt="Imagen 3"></div>
+          <div class="slide"><img src="imaMexica/4.jpg" alt="Imagen 4"></div>
+          <div class="slide"><img src="imaMexica/5.jpg" alt="Imagen 5"></div>
+        </div>
+      </div>
+
+      <div class="video" data-aos="fade-left">
+        <video controls>
+          <source src="imaMexica/video.mp4" type="video/mp4">
+          Tu navegador no soporta videos.
+        </video>
+      </div>
+    </div>
+
+    <div class="descripcion" data-aos="fade-up" data-aos-offset="200">
+      <p>
+        Somos una empresa 100% Mexicana con más de 40 años de existencia dedicada a la Manufactura de prendas de mezclilla, diseño, preproducción, estampado, bordado y costura. Destacada por su gran responsabilidad con el medio ambiente y desarrollo sustentable apegóndose a las normas vigentes. Contamos con las certificaciones para trabajar telas orgánicas y recicladas (RCS y OCS), Cuidado de medio ambiente y condiciones sociales y laborales (FSLM HIGG FEM), productos regenerativos (REGENAGRI).
+      </p>
+    </div>
+
+    <h2 data-aos="fade-right" data-aos-offset="200">Beneficios</h2>
+    <ul class="beneficios" data-aos="fade-up" data-aos-offset="200">
+      <li>Prestaciones superiores a las de la Ley.</li>
+      <li>Vales de despensa</li>
+      <li>Premio anual por cumplimiento</li>
+      <li>Bono por el día de tu cumpleaños</li>
+      <li>Bonos de asistencia</li>
+      <li>Ayuda por defunción</li>
+      <li>Caja y Fondo de Ahorro</li>
+      <li>Premio de puntualidad</li>
+      <li>Utilidades</li>
+      <li>Buen ambiente de trabajo</li>
+      <li>Apoyo economico por matrimonio</li>
+      <li>Becas a los hijos de los trabajadores</li>
+    </ul>
+
+    <button class="btn-vacantes" data-aos="zoom-in" data-aos-offset="200">Ver vacantes</button>
+  </section>
+
+  <div id="modalContacto" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Nallely Saavedra León</h3>
+      <p>Recursos Humanos</p>
+      <div class="contact-icons">
+         <a href="https://wa.me/525580279351" target="_blank">
+        <img src="imagenes/whats.webp" alt="WhatsApp" />
+        5580279351
+      </a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nallely.saavedra.l@yasiro.com.mx&su=Vacante&body=Hola,%20quiero%20información%20sobre%20la%20vacante%20de:." target="_blank">
+  <img src="imagenes/gmail.webp" alt="Gmail" />
+  nallely.saavedra.l@yasiro.com.mx
+</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+    function showNextSlide() {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+    setInterval(showNextSlide, 3000);
+
+    // Modal JS
+    const modal = document.getElementById("modalContacto");
+    const btn = document.querySelector(".header-btn:nth-child(2)");
+    const span = document.querySelector(".close");
+
+    btn.onclick = function () {
+      modal.style.display = "block";
+    };
+    span.onclick = function () {
+      modal.style.display = "none";
+    };
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true, offset: 120 });
+  </script>
+</body>
+</html>

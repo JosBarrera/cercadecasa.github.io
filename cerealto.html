@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cerealto</title>
+  <link rel="stylesheet" href="cerealto.css" />
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+</head>
+
+<body>
+  <header data-aos="fade-down">
+    <div class="header-left">
+      <div class="slogan">“Unimos Talento, Comunidad y oportunidades”</div>
+      <div class="header-buttons">
+        <a href="index.html" class="header-btn">Inicio</a>
+        <button class="header-btn">Contacto</button>
+      </div>
+    </div>
+    <img src="imagenes/logo.png" alt="Logo GIRHT" class="logo-girht" />
+  </header>
+
+  <section class="empresa">
+    <img src="imagenes/cerealto.png" alt="Cerealto" class="empresa-logo" data-aos="zoom-in"/>
+
+    <div class="media-container" data-aos="fade-up">
+      <div class="left-column">
+        <div class="mapa">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3752.7865853434605!2d-99.27734199999999!3d19.848981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d2268015b370a7%3A0x91055a4bc4bf3bdd!2sCerealto%20Tepeji%20S.%20de%20R.L%20de%20C.V!5e0!3m2!1ses-419!2smx!4v1755119382912!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>          
+          </iframe>
+        </div>
+
+        <div class="carousel">
+          <div class="slide active"><img src="imagenes/fotoNo.jpg" alt="Imagen 1"></div>
+          <div class="slide"><img src="imagenes/fotoNO.jpg" alt="Imagen 2"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 3"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 4"></div>
+          <div class="slide"><img src="imagenes/fotoNo.jpg" alt="Imagen 5"></div>
+        </div>
+      </div>
+
+      <div class="video" data-aos="fade-left">
+        <video controls>
+          <source src="imagenes/videoNO.mp4" type="video/mp4">
+          Tu navegador no soporta videos.
+        </video>
+      </div>
+    </div>
+
+    <div class="descripcion" data-aos="fade-up" data-aos-offset="200">
+      <p>
+        Somos una empresa del giro alimenticio, especializada en la fabricación de galletas y barras de cereales, comprometida con la calidad, la innovación y el bienestar. Aquí no solo elaboramos productos deliciosos, también creamos oportunidades de crecimiento, desarrollo profesional y un ambiente laboral donde el trabajo en equipo y el respeto son lo más importante.
+      </p>
+    </div>
+
+    <div class="beneficios-container" data-aos="fade-up" data-aos-offset="200">
+      <div class="beneficio-columna">
+        <h2>Beneficios</h2>
+        <ul>
+          <li>IMSS</li>
+          <li>Vacaciones</li>
+          <li>Aguinaldo</li>
+          <li>Prima vacacional</li>
+          <li>Prima dominical</li>
+          <li>Tiempo extra Días de descanso LFT</li>
+          <li>Infonavit </li>
+          <li>Fonacot</li>
+          <li>Vales de despensa</li>
+          <li>Transporte gratuito</li>
+          <li>Bono de buenas practicas</li>
+          <li>Fondo de ahorro</li>
+          <li>Bono de permanencia</li>
+          <li>Bono de asistencia</li>
+          <li>Bono de puntualidad</li>
+        </ul>
+      </div>
+      <div class="beneficio-columna">
+        <h2>Beneficios Especiales</h2>
+        <ul>
+          <li>Laboratorios CHOPO</li>
+          <li>Laboratorio Santa María</li>
+          <li>Humana CDI</li>
+          <li>Ópticas Tula</li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="btn-vacantes" data-aos="zoom-in" data-aos-offset="200">Ver vacantes</button>
+  </section>
+
+  <!-- Modal de Contacto -->
+  <div id="modalContacto" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>NÉSTOR IVÁN GUILLERMO NOGUEZ</h3>
+      <p>Recursos Humanos</p>
+      <div class="contact-icons">
+        <a href="https://wa.me/5554178328" target="_blank">
+          <img src="imagenes/whats.webp" alt="WhatsApp" />
+          5554178328
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nestor.guillermo@cerealto.com.mx&su=Vacante&body=Hola,%20quiero%20información%20sobre%20la%20vacante%20de:." target="_blank">
+          <img src="imagenes/gmail.webp" alt="Gmail" />
+          nestor.guillermo@cerealto.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrusel JS -->
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    function showNextSlide() {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+    setInterval(showNextSlide, 3000);
+  </script>
+
+  <!-- Modal JS -->
+  <script>
+    const modal = document.getElementById("modalContacto");
+    const btn = document.querySelector(".header-btn:nth-child(2)");
+    const span = document.querySelector(".close");
+
+    btn.onclick = function () {
+      modal.style.display = "block";
+    };
+    span.onclick = function () {
+      modal.style.display = "none";
+    };
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 120,
+    });
+  </script>
+</body>
+</html>
